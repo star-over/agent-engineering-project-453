@@ -122,7 +122,16 @@ npx @hexlet/agent-engineering-incident-agent-server start --repo ../incident-lab
 
 ## Результаты живого прохода
 
-<!-- LIVE_RUN_SUMMARY -->
+Живой проход выполнен 23.12.2026 через сессию Codex CLI (модель `gpt-6.3-astra`, `mode="live"`):
+
+| Что | Результат |
+| --- | --- |
+| Режим расследования `phase="investigate"` | Создано issue **https://github.com/star-over/incident-lab/issues/4** (`ISSUE_OPENED`, живой отчёт с фактами, гипотезами и ссылками на прочитанные источники) |
+| Полный проход `phase="repair"` | Регрессионный тест упал на базе и прошёл на кандидате; тесты/линтер и независимая проверка поведения прошли; открыт PR **https://github.com/star-over/incident-lab/pull/5** (`Closes #4`) |
+| Проверенное дерево | `treeSha` локального и опубликованного коммита совпадают: `9e92ab9090107304333963bf5023efd38da7608c` (`localCommitSha` = `cc8e9e81ff50a5d224000a58aca9194014ed9434`, `commitSha` = `c74165e037c199dba94984875b16d1d74e2588cf`) |
+| Результат настоящего CI опубликованного коммита | **`CI_FAILED`** (не выдан за успех). Причина — внешняя поломка шага `Secrets` (`betterleaks dir`) в шаблоне `incident-lab`, воспроизводится и на чистом `main`. Подробный разбор и логи — в [`reports/final.md`](reports/final.md) |
+| Идемпотентность и `phase=ci` | Повторный `investigate` переиспользовал то же issue (всего 1 issue на ключ); `phase=ci` без модели вернул статус CI сохранённого `commitSha` |
+| Собственные тесты и автопроверка контракта | `pytest` 17/17 (хост и Linux-контейнер), `ruff`/`mypy` чисто, 14/14 внешних тестов контракта прошли в Docker за 78,5 с |
 
 Подробный разбор живого прогона, ссылки, версии, журнал действий и разбор одного отказа приведены в [`reports/final.md`](reports/final.md).
 

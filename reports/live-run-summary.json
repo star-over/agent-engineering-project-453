@@ -1,0 +1,349 @@
+{
+  "mode": "live",
+  "model": "gpt-6.3-astra",
+  "stop": "CI_FAILED",
+  "incidentKey": "49f826090fbbb527d9218cc6",
+  "baseSha": "733472026697fbbc50064cd91bf937d1accb7fe9",
+  "localCommitSha": "cc8e9e81ff50a5d224000a58aca9194014ed9434",
+  "commitSha": "c74165e037c199dba94984875b16d1d74e2588cf",
+  "treeSha": "9e92ab9090107304333963bf5023efd38da7608c",
+  "durationMs": 185622,
+  "publication": {
+    "issueUrl": "https://github.com/star-over/incident-lab/issues/4",
+    "issueNumber": 4,
+    "prUrl": "https://github.com/star-over/incident-lab/pull/5",
+    "prNumber": 5,
+    "commitSha": "c74165e037c199dba94984875b16d1d74e2588cf",
+    "treeSha": "9e92ab9090107304333963bf5023efd38da7608c",
+    "branch": "fix/incident-49f826090fbbb527d9218cc6",
+    "ciStatus": "failure",
+    "ciUrl": "https://github.com/star-over/incident-lab/actions/runs/51365421275/job/158696238651"
+  },
+  "regression": {
+    "failedOnBase": true,
+    "failedTests": 1,
+    "runtimeErrors": 0
+  },
+  "checksPassed": true,
+  "baseline": {
+    "passed": false,
+    "targetPassed": false,
+    "controlsPassed": true,
+    "release": "733472026697fbbc50064cd91bf937d1accb7fe9",
+    "runId": "9f46acdd-8dbe-4dc3-a26c-ffda2f3edce5",
+    "errors": 3,
+    "successes": 0
+  },
+  "verification": {
+    "passed": true,
+    "targetPassed": true,
+    "controlsPassed": true,
+    "release": "cc8e9e81ff50a5d224000a58aca9194014ed9434",
+    "runId": "c53bc33c-38fb-4336-b7c8-3284b0c6cc34",
+    "errors": 0,
+    "successes": 3,
+    "checks": [
+      {
+        "name": "control:catalog",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "control:cart",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "control:coupon",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "target:search:0",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "target:search:1",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "target:search:2",
+        "status": 200,
+        "passed": true
+      }
+    ]
+  },
+  "changedFiles": [
+    "public/api.js",
+    "tests/search.test.ts"
+  ],
+  "investigationStats": {
+    "stop": "COMPLETE",
+    "turns": 4,
+    "calls": 9,
+    "inputTokens": 29613,
+    "outputTokens": 1196,
+    "costUsd": null,
+    "validationErrors": []
+  },
+  "repairStats": {
+    "stop": "COMPLETE",
+    "turns": 12,
+    "calls": 17,
+    "inputTokens": 137966,
+    "outputTokens": 3417,
+    "costUsd": null,
+    "validationErrors": []
+  },
+  "investigationTools": [
+    {
+      "step": 1,
+      "name": "read_event",
+      "ok": true,
+      "args": {}
+    },
+    {
+      "step": 2,
+      "name": "list_files",
+      "ok": true,
+      "args": {}
+    },
+    {
+      "step": 3,
+      "name": "read_file",
+      "ok": true,
+      "args": {
+        "path": "src/search.ts"
+      }
+    },
+    {
+      "step": 4,
+      "name": "read_file",
+      "ok": true,
+      "args": {
+        "path": "src/server.ts",
+        "from": 74,
+        "to": 145
+      }
+    },
+    {
+      "step": 5,
+      "name": "read_file",
+      "ok": true,
+      "args": {
+        "path": "public/api.js"
+      }
+    },
+    {
+      "step": 6,
+      "name": "read_file",
+      "ok": true,
+      "args": {
+        "path": "tests/application.test.ts"
+      }
+    },
+    {
+      "step": 7,
+      "name": "read_file",
+      "ok": true,
+      "args": {
+        "path": "README.md"
+      }
+    },
+    {
+      "step": 8,
+      "name": "read_file",
+      "ok": true,
+      "args": {
+        "path": "src/store.ts",
+        "from": 1,
+        "to": 43
+      }
+    },
+    {
+      "step": 9,
+      "name": "read_file",
+      "ok": true,
+      "args": {
+        "path": "public/app.js",
+        "from": 1,
+        "to": 35
+      }
+    }
+  ],
+  "repairTools": [
+    {
+      "step": 1,
+      "name": "read_file",
+      "ok": true,
+      "args": {
+        "path": "public/api.js",
+        "from": 1,
+        "to": 80
+      }
+    },
+    {
+      "step": 2,
+      "name": "read_file",
+      "ok": true,
+      "args": {
+        "path": "tests/application.test.ts",
+        "from": 1,
+        "to": 80
+      }
+    },
+    {
+      "step": 3,
+      "name": "read_file",
+      "ok": true,
+      "args": {
+        "path": "src/search.ts",
+        "from": 1,
+        "to": 80
+      }
+    },
+    {
+      "step": 4,
+      "name": "read_event",
+      "ok": true,
+      "args": {}
+    },
+    {
+      "step": 5,
+      "name": "read_file",
+      "ok": true,
+      "args": {
+        "path": "tests/application.test.ts",
+        "from": 81,
+        "to": 160
+      }
+    },
+    {
+      "step": 6,
+      "name": "write_file",
+      "ok": false,
+      "args": {
+        "path": "tests/application.test.ts",
+        "content": "import { afterAll, beforeAll, describe, expect, test } from \"vitest\";\nimport { spawn, type ChildProcess } from \"node:child_process\";\nimport { mkdtemp, readFile, rm } from \"node:fs/promises\";\nimport { tmpdir } from \"node:os\";\nimport { join } from \"node:path\";\nimport { once } from \"node:events\";\nimport { searchUrl } from \"../public/api.js\";\n\nlet child: ChildProcess;\nlet dir: string;\nlet base: string;\nlet logs = \"\";\n\nbeforeAll(async () => {\n  dir = await mkdtemp(join(tmpdir(), \"incident-lab-test-\"));\n  child = spawn(process.execPath, [\"src/server.ts\"], {\n    env: {\n      ...process.env,\n      DATA_DIR: dir,\n      PORT: \"0\",\n      HOST: \"127.0.0.1\",\n      RELEASE: \"test-sha\",\n      RUN_ID: \"test-run\",\n      ENABLE_TEST_ERROR: \"1\",\n    },\n    stdio: [\"ignore\", \"pipe\", \"pipe\"],\n  });\n  child.stderr?.on(\"data\", (chunk) => {\n    logs += chunk.toString();\n  });\n  const startup = new Promise<void>((resolve, reject) => {\n    const timer = setTimeout(() => reject(new Error(`Server startup timed out: ${logs}`)), 10000);\n    child.once(\"exit\", (code) => {\n      clearTimeout(timer);\n      reject(new Error(`Server exited ${code}: ${logs}`));\n    });\n    child.stdout?.on(\"data\", (chunk) => {\n      for (const line of chunk.toString().trim().split(\"\\n\")) {\n        const message = JSON.parse(line);\n        if (message.listening) {\n          base = `http://127.0.0.1:${message.listening.port}`;\n          clearTimeout(timer);\n          resolve();\n        }\n      }\n    });\n  });\n  await startup;\n});\n\nafterAll(async () => {\n  if (child && child.exitCode === null) {\n    const stopped = once(child, \"exit\");\n    child.kill(\"SIGTERM\");\n    await stopped;\n  }\n  if (dir) await rm(dir, { recursive: true, force: true });\n});\n\ndescribe(\"running application\", () => {\n  test(\"serves the interface and identifies the running release\", async () => {\n    const page = await fetch(`${base}/`);\n    expect(await page.text()).toContain(\"Магазин инженера\");\n    const response = await fetch(`${base}/health`);\n    expect(await response.json()).toEqual({ status: \"ok\", release: \"test-sha\", runId: \"test-run\" });\n    expect(response.headers.get(\"x-release\")).toBe(\"test-sha\");\n  });\n\n  test(\"returns active catalog products and a current cart\", async () => {\n    const catalog = await fetch(`${base}/api/products`).then((r) => r.json());\n    expect(catalog.products).toHaveLength(3);\n    const response = await fetch(`${base}/api/cart`);\n    expect(response.status).toBe(200);\n    expect(await response.json()).toMatchObject({ total: 240000 });\n  });\n\n  test(\"records actual SDK exceptions and successful traffic independently\", async () => {\n    const response = await fetch(`${base}/__test__/error`, {\n      headers: { \"x-run-id\": \"capture-test\" },\n    });\n    expect(response.status).toBe(500);\n    const result = await response.json();\n    const events = (await readFile(join(dir, \"events.jsonl\"), \"utf8\"))\n      .trim()\n      .split(\"\\n\")\n      .map((line) => JSON.parse(line));\n    const event = events.find((item) => item.event_id === result.eventId);\n    expect(event).toMatchObject({\n      release: \"test-sha\",\n      tags: { run_id: \"capture-test\", route: \"/__test__/error\" },\n    });\n    expect(event.exception.values.at(-1).stacktrace.frames.length).toBeGreaterThan(0);\n    expect(event.breadcrumbs.length).toBeGreaterThan(0);\n    const requests = await readFile(join(dir, \"requests.jsonl\"), \"utf8\");\n    expect(requests).toContain('\"status\":200');\n    await expect\n      .poll(\n        async () =>\n          (await readFile(join(dir, \"requests.jsonl\"), \"utf8\"))\n            .trim()\n            .split(\"\\n\")\n            .map((line) => JSON.parse(line))\n            .find((record) => record.requestId === result.requestId),\n        { timeout: 2000 },\n      )\n      .toMatchObject({ status: 500, path: \"/__test__/error\", runId: \"capture-test\" });\n  });\n\n  test(\"searches available catalog products using the server contract\", async () => {\n    const response = await fetch(`${base}/api/search?q=${encodeURIComponent(\"книга\")}`);\n    expect(response.status).toBe(200);\n    expect(await response.json()).toMatchObject({\n      products: [{ id: 1, name: \"Книга об архитектуре\" }],\n    });\n  });\n\n  test.each([\"Книга\", \"АрХиТ\"])(\"finds the book via the client search URL for %s\", async (term) => {\n    const response = await fetch(`${base}${searchUrl(term)}`);\n    expect(response.status).toBe(200);\n    expect(await response.json()).toMatchObject({\n      products: [{ id: 1, name: \"Книга об архитектуре\" }],\n    });\n  });\n\n  test(\"persists an order with a supported coupon and calculates money in kopecks\", async () => {\n    const response = await fetch(`${base}/api/orders`, {\n      method: \"POST\",\n      headers: { \"content-type\": \"application/json\" },\n      body: JSON.stringify({ items: [{ productId: 1, quantity: 1 }], coupon: \"WELCOME\" }),\n    });\n    expect(response.status).toBe(201);\n    expect(await response.json()).toMatchObject({ id: 1, total: 216000 });\n    const count = await fetch(`${base}/api/orders/count`).then((result) => result.json());\n    expect(count.count).toBe(1);\n  });\n\n  test(\"does not leak a previous request scope into the next exception\", async () => {\n    const response = await fetch(`${base}/__test__/error`, {\n      headers: { \"x-run-id\": \"second-run\" },\n    });\n    const { eventId } = await response.json();\n    const events = (await readFile(join(dir, \"events.jsonl\"), \"utf8\"))\n      .trim()\n      .split(\"\\n\")\n      .map((line) => JSON.parse(line));\n    expect(events.find((item) => item.event_id === eventId)?.tags.run_id).toBe(\"second-run\");\n  });\n\n  test(\"returns 404 for unknown files without exposing source code\", async () => {\n    const response = await fetch(`${base}/src/store.ts`);\n    expect(response.status).toBe(404);\n  });\n});\n"
+      },
+      "error": "PATH_DENIED"
+    },
+    {
+      "step": 7,
+      "name": "list_files",
+      "ok": true,
+      "args": {}
+    },
+    {
+      "step": 8,
+      "name": "write_file",
+      "ok": true,
+      "args": {
+        "path": "tests/search.test.ts",
+        "content": "import { expect, test } from \"vitest\";\nimport { searchUrl } from \"../public/api.js\";\nimport { searchProducts } from \"../src/search.ts\";\n\ntest.each([\"Книга\", \"АрХиТ\"])(\"searches with the client URL for %s\", (term) => {\n  const url = new URL(searchUrl(term), \"http://localhost\");\n  expect(url.pathname).toBe(\"/api/search\");\n  expect(searchProducts(url.searchParams)).toMatchObject([\n    { id: 1, name: \"Книга об архитектуре\" },\n  ]);\n});\n"
+      }
+    },
+    {
+      "step": 9,
+      "name": "read_file",
+      "ok": true,
+      "args": {
+        "path": "src/store.ts",
+        "from": 1,
+        "to": 43
+      }
+    },
+    {
+      "step": 10,
+      "name": "write_file",
+      "ok": true,
+      "args": {
+        "path": "tests/search.test.ts",
+        "content": "import { expect, test } from \"vitest\";\nimport { spawn } from \"node:child_process\";\nimport { once } from \"node:events\";\nimport { mkdtemp, rm } from \"node:fs/promises\";\nimport { tmpdir } from \"node:os\";\nimport { join } from \"node:path\";\nimport { createInterface } from \"node:readline\";\nimport { searchUrl } from \"../public/api.js\";\n\ntest(\"client search finds the book by Cyrillic name and mixed-case substring\", async () => {\n  const dir = await mkdtemp(join(tmpdir(), \"search-test-\"));\n  const child = spawn(process.execPath, [\"src/server.ts\"], {\n    env: { ...process.env, DATA_DIR: dir, HOST: \"127.0.0.1\", PORT: \"0\" },\n    stdio: [\"ignore\", \"pipe\", \"inherit\"],\n  });\n  try {\n    const lines = createInterface({ input: child.stdout });\n    const [line] = await once(lines, \"line\", { signal: AbortSignal.timeout(4000) });\n    const base = `http://127.0.0.1:${JSON.parse(line).listening.port}`;\n    for (const term of [\"Книга\", \"АрХиТ\"]) {\n      const response = await fetch(`${base}${searchUrl(term)}`);\n      expect(response.status).toBe(200);\n      expect(await response.json()).toMatchObject({\n        products: [{ id: 1, name: \"Книга об архитектуре\" }],\n      });\n    }\n  } finally {\n    if (child.exitCode === null && child.signalCode === null) {\n      const stopped = once(child, \"exit\");\n      child.kill();\n      await stopped;\n    }\n    await rm(dir, { recursive: true, force: true });\n  }\n});\n"
+      }
+    },
+    {
+      "step": 11,
+      "name": "run_checks",
+      "ok": true,
+      "args": {}
+    },
+    {
+      "step": 12,
+      "name": "write_file",
+      "ok": true,
+      "args": {
+        "path": "public/api.js",
+        "content": "export function searchUrl(term) {\n  return `/api/search?q=${encodeURIComponent(term)}`;\n}\n"
+      }
+    },
+    {
+      "step": 13,
+      "name": "read_file",
+      "ok": true,
+      "args": {
+        "path": "public/api.js",
+        "from": 1,
+        "to": 4
+      }
+    },
+    {
+      "step": 14,
+      "name": "read_file",
+      "ok": true,
+      "args": {
+        "path": "tests/search.test.ts",
+        "from": 19,
+        "to": 27
+      }
+    },
+    {
+      "step": 15,
+      "name": "verify_app",
+      "ok": false,
+      "args": {},
+      "error": "GIT_FAILED: fatal: Unable to create '/app/var/workspaces/run-csvz_tbu/app/.git/index.lock': File exists.\n\nAnother git process seems to be running in this repository, or the lock file may be stale\n"
+    },
+    {
+      "step": 16,
+      "name": "run_checks",
+      "ok": true,
+      "args": {}
+    },
+    {
+      "step": 17,
+      "name": "verify_app",
+      "ok": true,
+      "args": {}
+    }
+  ],
+  "phaseCiRepeat": {
+    "stop": "CI_FAILED",
+    "commitSha": "c74165e037c199dba94984875b16d1d74e2588cf",
+    "publication": {
+      "issueUrl": "https://github.com/star-over/incident-lab/issues/4",
+      "issueNumber": 4,
+      "prUrl": "https://github.com/star-over/incident-lab/pull/5",
+      "prNumber": 5,
+      "commitSha": "c74165e037c199dba94984875b16d1d74e2588cf",
+      "treeSha": "9e92ab9090107304333963bf5023efd38da7608c",
+      "branch": "fix/incident-49f826090fbbb527d9218cc6",
+      "ciStatus": "failure",
+      "ciUrl": "https://github.com/star-over/incident-lab/actions/runs/51365421275/job/158696238651"
+    }
+  },
+  "repeatInvestigate": {
+    "stop": "ISSUE_OPENED",
+    "issueNumber": 4
+  },
+  "savedStateKeys": [
+    "baseSha",
+    "identity",
+    "publication",
+    "stage",
+    "updatedAt"
+  ],
+  "savedStateStage": "ISSUE_OPENED"
+}
