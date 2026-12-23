@@ -1,0 +1,29 @@
+[project]
+name = "incident-agent"
+version = "1.0.0"
+requires-python = ">=3.14"
+dependencies = ["openai-agents==0.26.0", "httpx>=0.28"]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.6", "mypy==2.4.1"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 120
+extend-exclude = [".dependency-seed", "var"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "ANN", "SIM", "RUF"]
+# JSON from the contract and the model is untyped by nature.
+ignore = ["ANN401", "RUF001"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+files = ["incident_agent", "tests"]
